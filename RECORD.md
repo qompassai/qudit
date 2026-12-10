@@ -508,3 +508,95 @@ version-bump or flake files were touched (the tree has neither).
 
 local-flow-agent (phlow face pattern), local-agent-cards (card
 authoring + validation route), local-tiger-style-rust.
+
+## GitHub repo created — qompassai/qudit (2026-12-09 18:32 PT)
+
+Owner act performed on Matt's direct instruction ("please create
+qompassai_qudit", 2026-12-09 18:32 PT) via the personal GitHub
+connector (identity PhaedrusFlow, verified firsthand), on the
+2026-12-09 schisma/gunsmith publication precedent.
+
+- Repo: https://github.com/qompassai/qudit — PUBLIC (matching the
+  schisma/gunsmith posture), description "Rust/Slint+Ratatui
+  PC/laptop builder for SMB on-prem workstations, microservers,
+  and AI rigs" per the naming record.
+- Created EMPTY (no seed commit): read-back verified — size 0,
+  zero branches, commits endpoint 409 "Git Repository is empty.",
+  default branch main (unborn).
+- Primo mirror created per the local-mirror rule:
+  `~/.GH/Qompass/qudit` (empty clone; remote resolves to the SSH
+  form under primo's gitconfig, as with the sibling mirrors).
+- The founding push WAITS on the base-tree commit commission,
+  which is currently flag-stopped (instance
+  call_01a25dcb7ffa74b1a27f72201c6847f7, in
+  ~/workspace/pc-builder-20261207/) pending its own per-instance
+  Owner clearance. Nothing has been pushed; the repo stays empty
+  until that commission lands the founding commit.
+
+## Base tree committed — founding commit on main (2026-12-09)
+
+The base-commit commission landed (resumption lane; the original
+lane stopped on flag instance call_01a25dcb7ffa74b1a27f72201c6847f7,
+cleared by the Owner 2026-12-09 18:33 PT for this tree). The repo
+no longer sits on an unborn main with an untracked tranche tree.
+
+### Correction to the banked state
+
+The stopped lane's banked state listed the workspace root files
+(Cargo.toml, Cargo.lock, RECORD.md, server.json, .well-known/) as
+untracked. Firsthand they were TRACKED — carried solely by the
+MCP+A2A commit 3cd1884 — and RECORD.md carried a +24-line
+working-tree append (verified purely additive: 24 insertions,
+0 deletions; preserved through this landing and committed with
+this section). The founding commit therefore carries those root
+files at their 3cd1884 content, so the base is self-contained and
+the branch commit reduces to exactly its own crate.
+
+### Census / attribution (founding set, 213 files)
+
+COMMITTED: `.gitignore`, `rust-toolchain.toml` (nightly-2026-10-30),
+`catalog/` (13 .toml), `crates/qudit-core` (10 src + 3 test files),
+`crates/qudit-tui`, `crates/qudit-gui` (build.rs, ui/app.slint,
+gen_part_images bin, and the part/category PNG assets, 1.3 MB),
+`crates/qudit-parity`, `examples/` (6 .toml), `fixtures/` (11
+scraped-page test fixtures, 44 KB), `eyeball-20261208/` (14
+screenshots + CAPTURE/ENRICH/FIX.md — the GUI eyeball evidence of
+record, 1.6 MB), and the root files named above. No secret-shaped
+filenames anywhere in the set; largest single file 172 KB.
+
+EXCLUDED: `target/` (build artefact; already covered by the
+tree's own .gitignore) and `crates/qudit-mcp/` (the MCP+A2A
+branch's own work — it lands via the rebase below, not the
+founding commit).
+
+### Hashes
+
+- Founding commit (main): `5a9dbe3ea77dfa1b6dd2fabf0d372228fca0fac4`
+  — 213 files, 17,268 insertions.
+- MCP+A2A branch reconciled: `pax/qudit-mcp-a2a-20261209` rebased
+  onto the founding commit; `3cd1884` replayed as
+  `d636d51` (full hash in git log). `git diff main..HEAD` is
+  exactly the 8 crates/qudit-mcp files; the root files resolved
+  identical, no conflict, nothing forced. The pre-rebase working
+  copy of crates/qudit-mcp was set aside and verified
+  byte-identical to the rebased tree (diff -r clean) before
+  removal.
+- This record section is committed on the branch tip; main
+  remains exactly the founding commit.
+
+### Gates
+
+`cargo test --workspace` on the reconciled tree (hatch,
+nightly-2026-10-30, `RUSTC_WRAPPER=`): **77 passed, 0 failed**
+(13+12+26 core/gui/parity suites, 9+1+2+9+3+2 mcp suites) —
+the expected 77/77. One environmental note: the first run failed
+at link time (`/usr/bin/clang` not found) because the sandbox
+LLVM symlinks are ephemeral across VM restarts; restored with
+`~/workspace/bin/ensure-sandbox-clang` (clang 23.1.5, the pinned
+version) and the re-run was green. No tree state was at fault.
+
+### Remaining acts
+
+No push was made. The founding push to qompassai/qudit (created
+empty, previous section) is the next act, on the Owner's word:
+push main (5a9dbe3) first; the branch follows its own ruling.
