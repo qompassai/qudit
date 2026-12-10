@@ -19,8 +19,13 @@ use std::sync::Arc;
 
 use rmcp::handler::server::router::tool::ToolRouter;
 use rmcp::handler::server::wrapper::{Json, Parameters};
-use rmcp::model::{Implementation, ProtocolVersion, ServerCapabilities, ServerConfig};
-use rmcp::{ErrorData, ServerHandler, tool, tool_handler, tool_router};
+use rmcp::model::{
+    ExtensionCapabilities, Implementation, ListResourcesResult, PaginatedRequestParams,
+    ProtocolVersion, ReadResourceRequestParams, ReadResourceResponse, ReadResourceResult,
+    ResourceContents, ServerCapabilities, ServerConfig,
+};
+use rmcp::service::RequestContext;
+use rmcp::{ErrorData, RoleServer, ServerHandler, tool, tool_handler, tool_router};
 use serde::{Deserialize, Serialize};
 
 use crate::{Evaluation, LaptopDetail, PartDetail, PartSummary, QuditService, TOOL_NAMES};
@@ -224,6 +229,7 @@ impl QuditMcp {
 
     #[tool(
         description = "Generate the build sheet for a build script (TOML): the quote text and JSON exactly as the qudit surfaces export them, plus the verdict fields.",
+        meta = crate::app::tool_ui_meta(),
         annotations(
             read_only_hint = true,
             destructive_hint = false,
@@ -244,15 +250,61 @@ impl QuditMcp {
 #[allow(clippy::unused_async_trait_impl)] // the rmcp macro generates the async impl
 impl ServerHandler for QuditMcp {
     fn get_info(&self) -> ServerConfig {
-        ServerConfig::new(ServerCapabilities::builder().enable_tools().build())
-            .with_server_info(Implementation::new("qudit-mcp", env!("CARGO_PKG_VERSION")))
-            .with_protocol_version(crate::PROTOCOL_VERSION)
-            .with_instructions(
-                "Qudit PC/laptop builder over qudit-core: browse the parts catalog \
+        // MCP Apps (SEP-1865): advertise the ui extension and
+        // enable resources alongside tools. The tools themselves
+        // are unchanged — no handler branches on this negotiation.
+        let mut extensions = ExtensionCapabilities::new();
+        extensions.insert(
+            crate::app::UI_EXTENSION_ID.to_string(),
+            crate::app::extension_settings(),
+        );
+        ServerConfig::new(
+            ServerCapabilities::builder()
+                .enable_tools()
+                .enable_resources()
+                .enable_extensions_with(extensions)
+                .build(),
+        )
+        .with_server_info(Implementation::new("qudit-mcp", env!("CARGO_PKG_VERSION")))
+        .with_protocol_version(crate::PROTOCOL_VERSION)
+        .with_instructions(
+            "Qudit PC/laptop builder over qudit-core: browse the parts catalog \
                  and laptop repairability records, validate build scripts against \
                  the compatibility engine, and generate build sheets. \
                  Modern MCP era only (protocol 2026-07-28).",
-            )
+        )
+    }
+
+    /// The one Apps surface (SEP-1865): exactly one resource.
+    async fn list_resources(
+        &self,
+        _request: Option<PaginatedRequestParams>,
+        _context: RequestContext<RoleServer>,
+    ) -> Result<ListResourcesResult, ErrorData> {
+        Ok(ListResourcesResult::with_all_items(vec![
+            crate::app::build_sheet_resource(),
+        ]))
+    }
+
+    /// Render the build sheet at read time from the live catalog.
+    /// Any other URI is a typed refusal naming the URI.
+    async fn read_resource(
+        &self,
+        request: ReadResourceRequestParams,
+        _context: RequestContext<RoleServer>,
+    ) -> Result<ReadResourceResponse, ErrorData> {
+        if request.uri != crate::app::BUILD_SHEET_URI {
+            return Err(invalid(format!("unknown resource: {}", request.uri)));
+        }
+        let page = crate::app::render_build_sheet(&self.service)
+            .map_err(|e| ErrorData::internal_error(e, None))?;
+        let contents = ResourceContents::TextResourceContents {
+            uri: crate::app::BUILD_SHEET_URI.to_string(),
+            mime_type: Some(crate::app::APP_MIME_TYPE.to_string()),
+            text: page,
+            meta: Some(crate::app::resource_ui_meta()),
+        };
+        Ok(ReadResourceResult::new(vec![contents]).into())
     }
 
     /// Modern-era only: this list is what `server/discover`

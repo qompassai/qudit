@@ -30,6 +30,7 @@
 #![forbid(unsafe_code)]
 
 pub mod a2a;
+pub mod app;
 pub mod mcp;
 
 use std::path::Path;
