@@ -1,0 +1,91 @@
+# Motherboards. lane_budget = usable PCIe device lanes the board
+# exposes across slots + M.2, per the maker's slot-sharing docs;
+# lane_note is the rationale the engine quotes in refusals.
+
+[[parts]]
+id = "board-proart-x670e"
+name = "ProArt X670E-Creator WiFi"
+maker = "ASUS"
+category = "motherboard"
+price_cents = 46900
+source = "ASUS ProArt X670E-Creator WiFi specifications and manual slot-sharing table (asus.com)"
+
+[parts.spec]
+socket = "AM5"
+chipset = "X670E"
+memory_gen = "ddr5"
+memory_slots = 4
+form_factor = "atx"
+lane_budget = 40
+lane_note = "24 usable Ryzen CPU lanes + X670E chipset lanes shared per ASUS slot-sharing table"
+pcie_slots = 3
+m2_slots = 4
+ecc_support = true
+requires_ecc = false
+has_bmc = false
+
+[[parts]]
+id = "board-asrockrack-b650d4u"
+name = "B650D4U"
+maker = "ASRock Rack"
+category = "motherboard"
+price_cents = 32900
+source = "ASRock Rack B650D4U specification (asrockrack.com): AM5, DDR5 ECC UDIMM, ASPEED AST2600 BMC/IPMI"
+
+[parts.spec]
+socket = "AM5"
+chipset = "B650"
+memory_gen = "ddr5"
+memory_slots = 4
+form_factor = "micro_atx"
+lane_budget = 24
+lane_note = "24 usable Ryzen CPU lanes; chipset lanes serve onboard devices"
+pcie_slots = 2
+m2_slots = 2
+ecc_support = true
+requires_ecc = false
+has_bmc = true
+
+[[parts]]
+id = "board-z790-tomahawk"
+name = "MAG Z790 Tomahawk WiFi"
+maker = "MSI"
+category = "motherboard"
+price_cents = 28900
+source = "MSI MAG Z790 Tomahawk WiFi specifications (msi.com)"
+
+[parts.spec]
+socket = "LGA1700"
+chipset = "Z790"
+memory_gen = "ddr5"
+memory_slots = 4
+form_factor = "atx"
+lane_budget = 28
+lane_note = "16 CPU PCIe 5.0 lanes + Z790 chipset lanes per MSI slot-sharing table"
+pcie_slots = 3
+m2_slots = 4
+ecc_support = false
+requires_ecc = false
+has_bmc = false
+
+[[parts]]
+id = "board-b550m-a"
+name = "Prime B550M-A II"
+maker = "ASUS"
+category = "motherboard"
+price_cents = 12900
+source = "ASUS Prime B550M-A II specifications (asus.com): AM4, DDR4"
+
+[parts.spec]
+socket = "AM4"
+chipset = "B550"
+memory_gen = "ddr4"
+memory_slots = 4
+form_factor = "micro_atx"
+lane_budget = 24
+lane_note = "20 usable Ryzen 5000 CPU lanes + B550 chipset lanes"
+pcie_slots = 2
+m2_slots = 2
+ecc_support = false
+requires_ecc = false
+has_bmc = false

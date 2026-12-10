@@ -1,0 +1,118 @@
+# Laptop selector records. Each repairability field carries its own
+# source; a field with no source renders UNVERIFIED in the surfaces.
+# kind: soldered | socketed | service_part_only | modular
+
+[[laptops]]
+id = "laptop-fw13"
+name = "Framework Laptop 13 (Ryzen AI 300 / Intel Core Ultra)"
+maker = "Framework"
+price_cents = 109900
+source = "Framework Laptop 13 product page and marketplace (frame.work)"
+
+[laptops.ram]
+kind = "socketed"
+source = "Framework Laptop 13 specifications (frame.work): 2x DDR5 SO-DIMM slots"
+
+[laptops.storage]
+kind = "socketed"
+source = "Framework Laptop 13 specifications (frame.work): 1x M.2 2280 NVMe slot"
+
+[laptops.battery]
+kind = "socketed"
+source = "Framework repair guides (frame.work): battery retained by screws, user-replaceable, sold in the Framework Marketplace"
+
+[laptops.wifi]
+kind = "socketed"
+source = "Framework Laptop 13 specifications (frame.work): M.2 2230 E-key WiFi card, replaceable"
+
+[[laptops]]
+id = "laptop-fw16"
+name = "Framework Laptop 16 (Ryzen 7040)"
+maker = "Framework"
+price_cents = 169900
+source = "Framework Laptop 16 product page and marketplace (frame.work)"
+
+[laptops.ram]
+kind = "socketed"
+source = "Framework Laptop 16 specifications (frame.work): 2x DDR5 SO-DIMM slots"
+
+[laptops.storage]
+kind = "socketed"
+source = "Framework Laptop 16 specifications (frame.work): 2x M.2 slots (2280 + 2230)"
+
+[laptops.battery]
+kind = "socketed"
+source = "Framework repair guides (frame.work): battery retained by screws, user-replaceable"
+
+[laptops.wifi]
+kind = "socketed"
+source = "Framework Laptop 16 specifications (frame.work): M.2 2230 E-key WiFi card, replaceable"
+
+[[laptops]]
+id = "laptop-fw-desktop"
+name = "Framework Desktop (Ryzen AI Max+ 395)"
+maker = "Framework"
+price_cents = 109900
+source = "Framework Desktop product page (frame.work): Mini-ITX small desktop, not a laptop; carried in the selector because its serviceability contrasts with both"
+
+[laptops.ram]
+kind = "soldered"
+source = "Framework Desktop specifications (frame.work): LPDDR5X soldered to the mainboard (unified memory), 32-128GB at purchase"
+
+[laptops.storage]
+kind = "socketed"
+source = "Framework Desktop specifications (frame.work): 2x M.2 2280 NVMe slots"
+
+[laptops.battery]
+kind = "service_part_only"
+source = "Not applicable: desktop system with no internal battery (Framework Desktop product page, frame.work)"
+
+[laptops.wifi]
+kind = "socketed"
+source = "Framework Desktop specifications (frame.work): WiFi module on the mainboard assembly, service-replaceable"
+
+[[laptops]]
+id = "laptop-macbook-air-15"
+name = "MacBook Air 15-inch (M4)"
+maker = "Apple"
+price_cents = 119900
+source = "Apple MacBook Air technical specifications (apple.com); iFixit MacBook Air teardowns"
+
+[laptops.ram]
+kind = "soldered"
+source = "Apple technical specifications (apple.com): unified memory on the SoC package, configured at purchase only"
+
+[laptops.storage]
+kind = "soldered"
+source = "iFixit MacBook Air M2/M3 teardowns: NAND soldered to the logic board, no SSD slot"
+
+[laptops.battery]
+kind = "service_part_only"
+source = "iFixit MacBook Air teardowns: battery adhered in the top case; replacement is an Apple service part procedure"
+
+[laptops.wifi]
+kind = "soldered"
+source = "iFixit MacBook Air teardowns: wireless integrated on the logic board"
+
+[[laptops]]
+id = "laptop-thinkpad-t14-g5"
+name = "ThinkPad T14 Gen 5 (AMD)"
+maker = "Lenovo"
+price_cents = 124900
+source = "Lenovo ThinkPad T14 Gen 5 (AMD) PSREF (lenovo.com)"
+
+[laptops.ram]
+kind = "socketed"
+source = "Lenovo PSREF ThinkPad T14 Gen 5 (AMD): 2x DDR5 SO-DIMM slots"
+
+[laptops.storage]
+kind = "socketed"
+source = "Lenovo PSREF ThinkPad T14 Gen 5 (AMD): 1x M.2 2280 PCIe NVMe slot"
+
+[laptops.battery]
+kind = "service_part_only"
+source = "Lenovo ThinkPad T14 Gen 5 hardware maintenance manual: internal battery, screw-retained, customer-replaceable unit"
+
+[laptops.wifi]
+kind = "socketed"
+source = "Lenovo PSREF ThinkPad T14 Gen 5 (AMD): WLAN card in M.2 slot"

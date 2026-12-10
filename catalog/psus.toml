@@ -1,0 +1,34 @@
+# Power supplies.
+
+[[parts]]
+id = "psu-tx1300"
+name = "Prime TX-1300 1300W Titanium"
+maker = "Seasonic"
+category = "power_supply"
+price_cents = 30900
+source = "Seasonic Prime TX-1300 product page (seasonic.com)"
+
+[parts.spec]
+wattage = 1300
+
+[[parts]]
+id = "psu-rm850x"
+name = "RM850x 850W Gold"
+maker = "Corsair"
+category = "power_supply"
+price_cents = 15900
+source = "Corsair RM850x product page (corsair.com)"
+
+[parts.spec]
+wattage = 850
+
+[[parts]]
+id = "psu-pure-power-550"
+name = "Pure Power 12 M 550W Gold"
+maker = "be quiet!"
+category = "power_supply"
+price_cents = 8900
+source = "be quiet! Pure Power 12 M 550W product page (bequiet.com)"
+
+[parts.spec]
+wattage = 550

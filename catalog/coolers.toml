@@ -1,0 +1,41 @@
+# CPU coolers. tdp_rating_w is a planning figure from the maker's
+# CPU compatibility guidance, not a laboratory rating.
+
+[[parts]]
+id = "cooler-nhd15"
+name = "NH-D15 G2"
+maker = "Noctua"
+category = "cooler"
+price_cents = 14900
+source = "Noctua NH-D15 G2 product page (noctua.at): 168mm height class; planning rating 250W per Noctua NSPR guidance"
+
+[parts.spec]
+height_mm = 168
+sockets = ["AM5", "AM4", "LGA1700"]
+tdp_rating_w = 250
+
+[[parts]]
+id = "cooler-nhl9a"
+name = "NH-L9a-AM5"
+maker = "Noctua"
+category = "cooler"
+price_cents = 4990
+source = "Noctua NH-L9a-AM5 product page (noctua.at): 37mm height, AM5 only, 65W-class low-profile"
+
+[parts.spec]
+height_mm = 37
+sockets = ["AM5"]
+tdp_rating_w = 65
+
+[[parts]]
+id = "cooler-peerless-assassin"
+name = "Peerless Assassin 120 SE"
+maker = "Thermalright"
+category = "cooler"
+price_cents = 3590
+source = "Thermalright Peerless Assassin 120 SE product page: 157mm height, planning rating 245W"
+
+[parts.spec]
+height_mm = 157
+sockets = ["AM5", "AM4", "LGA1700"]
+tdp_rating_w = 245

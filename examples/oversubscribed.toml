@@ -1,0 +1,16 @@
+# PLANTED CONTROL: the AI workstation plus a second GPU.
+# Lanes: 16 + 16 + 8 + 4+4+4 = 52 used vs 40 budget.
+# Expected verdict: REFUSED by rule pcie-lane-budget, arithmetic shown.
+parts = [
+  "cpu-7950x",
+  "board-proart-x670e",
+  "mem-ddr5-ecc-64",
+  "cooler-nhd15",
+  "gpu-4090",
+  "gpu-a4000",
+  "ssd-990pro-2tb*3",
+  "nic-x710-da2",
+  "trx-sfpplus-sr*2",
+  "psu-tx1300",
+  "case-define-7xl",
+]

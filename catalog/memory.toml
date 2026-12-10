@@ -1,0 +1,43 @@
+# Memory kits.
+
+[[parts]]
+id = "mem-ddr5-ecc-64"
+name = "Server Premier 64GB (2x32GB) DDR5-5600 ECC UDIMM"
+maker = "Kingston"
+category = "memory"
+price_cents = 38900
+source = "Kingston Server Premier DDR5 ECC UDIMM datasheet (kingston.com)"
+
+[parts.spec]
+memory_gen = "ddr5"
+capacity_gb = 64
+sticks = 2
+ecc = true
+
+[[parts]]
+id = "mem-ddr5-32"
+name = "Trident Z5 RGB 32GB (2x16GB) DDR5-6000"
+maker = "G.Skill"
+category = "memory"
+price_cents = 11400
+source = "G.Skill Trident Z5 RGB DDR5-6000 product page (gskill.com)"
+
+[parts.spec]
+memory_gen = "ddr5"
+capacity_gb = 32
+sticks = 2
+ecc = false
+
+[[parts]]
+id = "mem-ddr4-32"
+name = "Vengeance LPX 32GB (2x16GB) DDR4-3200"
+maker = "Corsair"
+category = "memory"
+price_cents = 6400
+source = "Corsair Vengeance LPX DDR4-3200 product page (corsair.com)"
+
+[parts.spec]
+memory_gen = "ddr4"
+capacity_gb = 32
+sticks = 2
+ecc = false

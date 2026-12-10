@@ -1,0 +1,13 @@
+# qudit engine rules — policy as data. Edit and rerun; no recompile.
+# PSU must cover estimated draw * psu_headroom_percent / 100.
+psu_headroom_percent = 125
+# Baseline draw (board, fans, USB devices) in watts.
+base_draw_w = 75
+storage_draw_w = 8
+nic_draw_w = 15
+# A vendor price older than this renders STALE in annotations.
+stale_price_days = 7
+# Unix time the catalog reference prices below were recorded
+# (2026-12-07T00:00:00Z). Reference prices are planning figures,
+# not live quotes.
+catalog_as_of_unix = 1796601600

@@ -1,0 +1,17 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/qudit-core",
+    "crates/qudit-tui",
+    "crates/qudit-gui",
+    "crates/qudit-parity",
+    "crates/qudit-mcp",
+]
+
+[workspace.package]
+edition = "2024"
+
+[profile.dev]
+# The seat is core- and RAM-limited; keep codegen units low so the Slint
+# tree builds inside the memory budget.
+codegen-units = 16

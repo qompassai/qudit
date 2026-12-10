@@ -1,0 +1,99 @@
+# Framework module system, modelled as parts. compatible_systems
+# names the laptop ids each module fits; the engine refuses a
+# module paired with any other system.
+
+[[parts]]
+id = "fw13-mainboard-7840u"
+name = "Laptop 13 Mainboard (Ryzen 7 7840U)"
+maker = "Framework"
+category = "laptop_module"
+price_cents = 44900
+source = "Framework Marketplace: Laptop 13 mainboard, Ryzen 7 7840U (frame.work)"
+
+[parts.spec]
+module_kind = "mainboard"
+compatible_systems = ["laptop-fw13"]
+
+[[parts]]
+id = "fw16-mainboard-7840hs"
+name = "Laptop 16 Mainboard (Ryzen 7 7840HS)"
+maker = "Framework"
+category = "laptop_module"
+price_cents = 54900
+source = "Framework Marketplace: Laptop 16 mainboard, Ryzen 7 7840HS (frame.work)"
+
+[parts.spec]
+module_kind = "mainboard"
+compatible_systems = ["laptop-fw16"]
+
+[[parts]]
+id = "fw16-gpu-7700s"
+name = "Laptop 16 Graphics Module (Radeon RX 7700S)"
+maker = "Framework"
+category = "laptop_module"
+price_cents = 49900
+source = "Framework Marketplace: Laptop 16 Graphics Module, Radeon RX 7700S 8GB (frame.work)"
+
+[parts.spec]
+module_kind = "gpu"
+compatible_systems = ["laptop-fw16"]
+
+[[parts]]
+id = "fw-memory-ddr5-32"
+name = "DDR5-5600 32GB (2x16GB) Memory Kit"
+maker = "Framework"
+category = "laptop_module"
+price_cents = 10900
+source = "Framework Marketplace: DDR5-5600 SO-DIMM kit for Laptop 13/16 (frame.work). Does NOT fit Framework Desktop (soldered LPDDR5X)."
+
+[parts.spec]
+module_kind = "memory"
+compatible_systems = ["laptop-fw13", "laptop-fw16"]
+
+[[parts]]
+id = "fw-expansion-usbc"
+name = "Expansion Card (USB-C)"
+maker = "Framework"
+category = "laptop_module"
+price_cents = 900
+source = "Framework Marketplace: USB-C Expansion Card (frame.work)"
+
+[parts.spec]
+module_kind = "expansion"
+compatible_systems = ["laptop-fw13", "laptop-fw16"]
+
+[[parts]]
+id = "fw-expansion-ethernet"
+name = "Expansion Card (Ethernet)"
+maker = "Framework"
+category = "laptop_module"
+price_cents = 3900
+source = "Framework Marketplace: Ethernet Expansion Card, 2.5GbE (frame.work)"
+
+[parts.spec]
+module_kind = "expansion"
+compatible_systems = ["laptop-fw13", "laptop-fw16"]
+
+[[parts]]
+id = "fw-expansion-hdmi"
+name = "Expansion Card (HDMI, 3rd Gen)"
+maker = "Framework"
+category = "laptop_module"
+price_cents = 1900
+source = "Framework Marketplace: HDMI Expansion Card 3rd Gen (frame.work)"
+
+[parts.spec]
+module_kind = "expansion"
+compatible_systems = ["laptop-fw13", "laptop-fw16"]
+
+[[parts]]
+id = "fw16-input-numpad"
+name = "Laptop 16 Numpad Module"
+maker = "Framework"
+category = "laptop_module"
+price_cents = 5900
+source = "Framework Marketplace: Laptop 16 Numpad Input Module (frame.work)"
+
+[parts.spec]
+module_kind = "input"
+compatible_systems = ["laptop-fw16"]

@@ -1,0 +1,103 @@
+# OS, monitors, UPS, input, accessories, rack furniture.
+
+[[parts]]
+id = "os-win11-pro"
+name = "Windows 11 Pro (OEM)"
+maker = "Microsoft"
+category = "operating_system"
+price_cents = 19900
+source = "Microsoft Windows 11 Pro OEM licence listing"
+
+[[parts]]
+id = "os-ubuntu-server"
+name = "Ubuntu Server 24.04 LTS"
+maker = "Canonical"
+category = "operating_system"
+price_cents = 0
+source = "Canonical Ubuntu Server 24.04 LTS (ubuntu.com): free download, optional Ubuntu Pro subscription"
+
+[[parts]]
+id = "mon-u2724d"
+name = "UltraSharp 27 4K USB-C Hub Monitor (U2724D)"
+maker = "Dell"
+category = "monitor"
+price_cents = 59900
+source = "Dell UltraSharp 27 4K U2724D product page (dell.com)"
+
+[[parts]]
+id = "mon-lg-27gp950"
+name = "UltraGear 27GP950-B 4K 144Hz"
+maker = "LG"
+category = "monitor"
+price_cents = 54900
+source = "LG UltraGear 27GP950-B product page (lg.com)"
+
+[[parts]]
+id = "ups-smt1500"
+name = "Smart-UPS SMT1500 1500VA"
+maker = "APC"
+category = "ups"
+price_cents = 64900
+source = "APC Smart-UPS SMT1500 product page (apc.com): 1500VA / 1000W line-interactive"
+
+[parts.spec]
+va_rating = 1500
+
+[[parts]]
+id = "ups-cp850"
+name = "CP850PFCLCD 850VA PFC Sinewave"
+maker = "CyberPower"
+category = "ups"
+price_cents = 16900
+source = "CyberPower CP850PFCLCD product page (cyberpowersystems.com): 850VA / 510W"
+
+[parts.spec]
+va_rating = 850
+
+[[parts]]
+id = "kb-k860"
+name = "ERGO K860 Wireless Split Keyboard"
+maker = "Logitech"
+category = "keyboard"
+price_cents = 12900
+source = "Logitech ERGO K860 product page (logitech.com)"
+
+[[parts]]
+id = "mouse-mx-master-3s"
+name = "MX Master 3S"
+maker = "Logitech"
+category = "mouse"
+price_cents = 9900
+source = "Logitech MX Master 3S product page (logitech.com)"
+
+[[parts]]
+id = "acc-dp14-cable"
+name = "DisplayPort 1.4 Cable 2m"
+maker = "Cable Matters"
+category = "accessory"
+price_cents = 1499
+source = "Cable Matters DisplayPort 1.4 cable product page"
+
+[[parts]]
+id = "acc-rack-rails"
+name = "1U Adjustable Rackmount Rails"
+maker = "StarTech"
+category = "accessory"
+price_cents = 5900
+source = "StarTech UNIRAILS1U adjustable rackmount rails product page (startech.com)"
+
+[[parts]]
+id = "rack-12u-open"
+name = "12U Open Frame Rack (RK12OD)"
+maker = "StarTech"
+category = "rack"
+price_cents = 22900
+source = "StarTech RK12OD 12U open frame rack product page (startech.com)"
+
+[[parts]]
+id = "pdu-ap7900b"
+name = "Rack PDU Switched 1U 15A AP7900B"
+maker = "APC"
+category = "pdu"
+price_cents = 54900
+source = "APC AP7900B product page (apc.com): switched 1U PDU, 8 outlets, network managed"

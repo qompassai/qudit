@@ -1,0 +1,4 @@
+# Laptop selector: Framework Laptop 16 + GPU module + Ethernet
+# expansion card + memory kit. Expected: no module issues.
+laptop = "laptop-fw16"
+modules = ["fw16-gpu-7700s", "fw-expansion-ethernet", "fw-memory-ddr5-32"]

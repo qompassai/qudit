@@ -1,0 +1,10 @@
+# PLANTED CONTROL: DDR4 kit on a DDR5 board.
+# Expected verdict: REFUSED by rule memory-generation.
+parts = [
+  "cpu-7950x",
+  "board-proart-x670e",
+  "mem-ddr4-32",
+  "cooler-peerless-assassin",
+  "psu-rm850x",
+  "case-node-804",
+]

@@ -1,0 +1,20 @@
+# AI workstation: AM5 + RTX 4090 + dual SFP+ fiber + 3x NVMe.
+# Expected verdict: COMPATIBLE, no issues.
+# Lanes: GPU 16 + NIC 8 + NVMe 4+4+4 = 36 of 40 budget.
+parts = [
+  "cpu-7950x",
+  "board-proart-x670e",
+  "mem-ddr5-ecc-64",
+  "cooler-nhd15",
+  "gpu-4090",
+  "ssd-990pro-2tb*3",
+  "nic-x710-da2",
+  "trx-sfpplus-sr*2",
+  "psu-tx1300",
+  "case-define-7xl",
+  "os-win11-pro",
+  "mon-u2724d",
+  "ups-smt1500",
+  "kb-k860",
+  "mouse-mx-master-3s",
+]

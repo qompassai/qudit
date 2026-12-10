@@ -1,0 +1,1 @@
+{"href":"https://api.ebay.com/buy/browse/v1/item_summary/search?q=ryzen+7950x","itemSummaries":[{"buyingOptions":["FIXED_PRICE"],"condition":"New","itemId":"v1|335000000000|0","itemWebUrl":"https://www.ebay.com/itm/335000000000","price":{"currency":"USD","value":"429.99"},"title":"AMD Ryzen 9 7950X 16-Core AM5 Processor"}],"limit":50,"offset":0,"total":1}

@@ -1,0 +1,58 @@
+# CPUs. Specs per maker product pages; price_cents is a catalog
+# reference price recorded 2026-12-07, not a live quote.
+
+[[parts]]
+id = "cpu-7950x"
+name = "Ryzen 9 7950X"
+maker = "AMD"
+category = "cpu"
+price_cents = 45900
+source = "AMD Ryzen 9 7950X product specification (amd.com): AM5, 16 cores, 170W TDP, ECC support (board-dependent)"
+
+[parts.spec]
+socket = "AM5"
+tdp_w = 170
+cores = 16
+ecc_support = true
+
+[[parts]]
+id = "cpu-9700x"
+name = "Ryzen 7 9700X"
+maker = "AMD"
+category = "cpu"
+price_cents = 29900
+source = "AMD Ryzen 7 9700X product specification (amd.com): AM5, 8 cores, 65W TDP, ECC support (board-dependent)"
+
+[parts.spec]
+socket = "AM5"
+tdp_w = 65
+cores = 8
+ecc_support = true
+
+[[parts]]
+id = "cpu-epyc-4464p"
+name = "EPYC 4464P"
+maker = "AMD"
+category = "cpu"
+price_cents = 42900
+source = "AMD EPYC 4004 series product brief (amd.com): AM5, 12 cores, 65W TDP, ECC UDIMM support"
+
+[parts.spec]
+socket = "AM5"
+tdp_w = 65
+cores = 12
+ecc_support = true
+
+[[parts]]
+id = "cpu-14900k"
+name = "Core i9-14900K"
+maker = "Intel"
+category = "cpu"
+price_cents = 46900
+source = "Intel ARK Core i9-14900K: LGA1700, 24 cores, 253W maximum turbo power (used for cooler/PSU sizing), no ECC support"
+
+[parts.spec]
+socket = "LGA1700"
+tdp_w = 253
+cores = 24
+ecc_support = false

@@ -1,0 +1,12 @@
+[package]
+name = "qudit-parity"
+version = "0.1.0"
+edition.workspace = true
+publish = false
+
+# No library: this crate exists to hold the GUI/TUI parity gate,
+# which spawns both surface binaries in --script mode over the same
+# example builds and diffs their rendered quotes byte for byte.
+
+[lints.rust]
+unsafe_code = "forbid"

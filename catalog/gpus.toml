@@ -1,0 +1,43 @@
+# Graphics cards. lanes = PCIe lanes consumed at full width.
+
+[[parts]]
+id = "gpu-4090"
+name = "GeForce RTX 4090"
+maker = "NVIDIA"
+category = "gpu"
+price_cents = 159900
+source = "NVIDIA GeForce RTX 4090 specifications (nvidia.com): 450W TBP, 24GB GDDR6X, 304mm Founders Edition length"
+
+[parts.spec]
+tdp_w = 450
+lanes = 16
+vram_gb = 24
+length_mm = 304
+
+[[parts]]
+id = "gpu-a4000"
+name = "RTX A4000"
+maker = "NVIDIA"
+category = "gpu"
+price_cents = 84900
+source = "NVIDIA RTX A4000 datasheet (nvidia.com): 140W, 16GB GDDR6 ECC, 267mm"
+
+[parts.spec]
+tdp_w = 140
+lanes = 16
+vram_gb = 16
+length_mm = 267
+
+[[parts]]
+id = "gpu-7900xtx"
+name = "Radeon RX 7900 XTX"
+maker = "AMD"
+category = "gpu"
+price_cents = 89900
+source = "AMD Radeon RX 7900 XTX specifications (amd.com): 355W TBP, 24GB GDDR6, 287mm reference length"
+
+[parts.spec]
+tdp_w = 355
+lanes = 16
+vram_gb = 24
+length_mm = 287

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "ai.qompass/qudit",
+  "title": "Qudit",
+  "description": "MCP server for qudit, the Qompass AI PC/laptop builder: parts catalog and laptop repairability lookup, build-script validation against the compatibility engine, and build-sheet generation. The same binary serves an A2A face (a2a-serve) over loopback HTTP.",
+  "version": "0.1.0",
+  "websiteUrl": "https://qompass.ai",
+  "repository": {
+    "url": "https://github.com/qompassai/qudit",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "cargo",
+      "identifier": "qudit-mcp",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

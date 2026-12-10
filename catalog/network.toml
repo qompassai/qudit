@@ -1,0 +1,89 @@
+# Networking: NICs, transceivers, switches.
+
+[[parts]]
+id = "nic-x710-da2"
+name = "Ethernet Converged Network Adapter X710-DA2 (2x SFP+)"
+maker = "Intel"
+category = "nic"
+price_cents = 28900
+source = "Intel X710-DA2 product brief (intel.com): PCIe 3.0 x8, dual SFP+ 10GbE"
+
+[parts.spec]
+lanes = 8
+ports = 2
+port_speed = "sfp+_10g"
+
+[[parts]]
+id = "nic-connectx4-lx"
+name = "ConnectX-4 Lx EN (2x SFP28)"
+maker = "NVIDIA"
+category = "nic"
+price_cents = 34900
+source = "NVIDIA ConnectX-4 Lx EN product brief (nvidia.com): PCIe 3.0 x8, dual SFP28 25GbE"
+
+[parts.spec]
+lanes = 8
+ports = 2
+port_speed = "sfp28_25g"
+
+[[parts]]
+id = "nic-i350-t4"
+name = "Ethernet Server Adapter I350-T4 (4x RJ45)"
+maker = "Intel"
+category = "nic"
+price_cents = 21900
+source = "Intel I350-T4 product brief (intel.com): PCIe 2.1 x4, quad RJ45 1GbE"
+
+[parts.spec]
+lanes = 4
+ports = 4
+port_speed = "rj45_1g"
+
+[[parts]]
+id = "trx-sfpplus-sr"
+name = "SFP+ 10G SR 850nm Module"
+maker = "10Gtek"
+category = "transceiver"
+price_cents = 2400
+source = "10Gtek SFP+ 10GBASE-SR module datasheet: SFP+ cage, 10G, 300m OM3"
+
+[parts.spec]
+port_speed = "sfp+_10g"
+
+[[parts]]
+id = "trx-sfp28-sr"
+name = "SFP28 25G SR 850nm Module"
+maker = "10Gtek"
+category = "transceiver"
+price_cents = 3900
+source = "10Gtek SFP28 25GBASE-SR module datasheet: SFP28 cage, 25G, 70m OM3"
+
+[parts.spec]
+port_speed = "sfp28_25g"
+
+[[parts]]
+id = "sw-crs326"
+name = "CRS326-24G-2S+RM (24x 1G, 2x SFP+)"
+maker = "MikroTik"
+category = "network_switch"
+price_cents = 20900
+source = "MikroTik CRS326-24G-2S+RM product page (mikrotik.com): 24x Gigabit RJ45, 2x SFP+ cages"
+
+[parts.spec]
+ports = 24
+port_speed = "rj45_1g"
+cage_uplinks = 2
+uplink_speed = "sfp+_10g"
+
+[[parts]]
+id = "sw-crs310"
+name = "CRS310-1G-5S-4S+IN (5x SFP, 4x SFP+)"
+maker = "MikroTik"
+category = "network_switch"
+price_cents = 21900
+source = "MikroTik CRS310-1G-5S-4S+IN product page (mikrotik.com): 5x SFP, 4x SFP+ cages, 1x Gigabit RJ45"
+
+[parts.spec]
+ports = 9
+port_speed = "sfp+_10g"
+cage_uplinks = 0

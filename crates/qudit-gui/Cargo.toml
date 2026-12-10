@@ -1,0 +1,29 @@
+[package]
+name = "qudit-gui"
+version = "0.1.0"
+edition.workspace = true
+
+[[bin]]
+name = "qudit"
+path = "src/main.rs"
+
+# Build-time asset generator: draws the catalogue's per-part
+# schematic plates into assets/. Not shipped as a surface.
+[[bin]]
+name = "gen-part-images"
+path = "src/bin/gen_part_images.rs"
+
+[dependencies]
+qudit-core = { path = "../qudit-core", features = ["live-http"] }
+slint = "=1.19.1"
+image = "0.25"
+
+[build-dependencies]
+slint-build = "=1.19.1"
+
+[lints.clippy]
+all = "warn"
+pedantic = "warn"
+
+[lints.rust]
+unsafe_code = "deny"

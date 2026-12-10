@@ -1,0 +1,21 @@
+# On-prem microserver: EPYC 4004 + BMC board + ECC + 25G fiber,
+# racked with PDU and UPS. Expected verdict: COMPATIBLE, no issues.
+# Lanes: NIC 8 + NVMe 4+4 = 16 of 24 budget.
+parts = [
+  "cpu-epyc-4464p",
+  "board-asrockrack-b650d4u",
+  "mem-ddr5-ecc-64",
+  "cooler-nhl9a",
+  "ssd-990pro-2tb*2",
+  "hdd-ironwolf-8tb",
+  "nic-connectx4-lx",
+  "trx-sfp28-sr*2",
+  "sw-crs326",
+  "case-rsv-l4500u",
+  "psu-rm850x",
+  "os-ubuntu-server",
+  "rack-12u-open",
+  "pdu-ap7900b",
+  "ups-smt1500",
+  "acc-rack-rails",
+]

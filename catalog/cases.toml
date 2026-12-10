@@ -1,0 +1,43 @@
+# Cases.
+
+[[parts]]
+id = "case-define-7xl"
+name = "Define 7 XL"
+maker = "Fractal Design"
+category = "case"
+price_cents = 19900
+source = "Fractal Design Define 7 XL specifications (fractal-design.com): E-ATX, 185mm cooler, 549mm GPU clearance"
+
+[parts.spec]
+max_form_factor = "eatx"
+max_cooler_height_mm = 185
+max_gpu_length_mm = 549
+rack_units = 0
+
+[[parts]]
+id = "case-node-804"
+name = "Node 804"
+maker = "Fractal Design"
+category = "case"
+price_cents = 11900
+source = "Fractal Design Node 804 specifications (fractal-design.com): Micro-ATX, 160mm cooler, 320mm GPU clearance"
+
+[parts.spec]
+max_form_factor = "micro_atx"
+max_cooler_height_mm = 160
+max_gpu_length_mm = 320
+rack_units = 0
+
+[[parts]]
+id = "case-rsv-l4500u"
+name = "RSV-L4500U 4U Rackmount"
+maker = "Rosewill"
+category = "case"
+price_cents = 18900
+source = "Rosewill RSV-L4500U product page (rosewill.com): 4U, E-ATX support, ~150mm cooler clearance"
+
+[parts.spec]
+max_form_factor = "eatx"
+max_cooler_height_mm = 150
+max_gpu_length_mm = 400
+rack_units = 4

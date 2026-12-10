@@ -1,0 +1,272 @@
+// qudit — Slint surface. State split (per the estate Slint style):
+// document state (the build) lives in qudit-core's Session, owned
+// by the Rust host; this file owns only view state and presentation.
+// The surface contains no compatibility logic and no part data of
+// its own: every list is a model the host fills from the core.
+
+import { ListView, VerticalBox, HorizontalBox, ScrollView } from "std-widgets.slint";
+
+export struct PartRow {
+    name: string,
+    detail: string,
+    price: string,
+    thumb: image,
+}
+
+export struct MetricRow {
+    label: string,
+    value: string,
+    // 0 = no tier chip, 1 = TOP, 2 = MID, 3 = BOTTOM.
+    tier: int,
+    tier-text: string,
+}
+
+// The app's one theme surface: night mode is the default (and only)
+// appearance — electric blue text on charcoal. Every colour the
+// window paints comes from here or from the Palette bindings below
+// that mirror it for std-widgets; no literal colours elsewhere.
+export global Theme {
+    out property <color> background: #2b2b2b;   // charcoal
+    out property <color> text: #7df9ff;         // electric blue
+    out property <color> muted: #57c7d4;        // dimmer blue, secondary text
+    out property <color> selection: #1f4e5f;    // deep blue, selected row
+    out property <color> face: #36454f;         // charcoal-blue, widget faces
+}
+
+// The action button, in the file's own Rectangle + TouchArea idiom
+// (the std Button paints from the style palette and cannot take
+// Theme colours in this Slint version).
+component ExportButton inherits Rectangle {
+    in property <string> text;
+    callback clicked();
+    background: touch.pressed ? Theme.selection : Theme.face;
+    border-radius: 4px;
+    height: 34px;
+    Text {
+        text: root.text;
+        color: Theme.text;
+        horizontal-alignment: center;
+        vertical-alignment: center;
+    }
+    touch := TouchArea { clicked => { root.clicked(); } }
+}
+
+// A metric's tier chip. TOP is the bright pairing (charcoal on
+// electric blue), MID sits on the selection blue, BOTTOM is a
+// quiet outline chip — every pairing clears 4.5:1 (see FIX.md).
+component TierChip inherits Rectangle {
+    in property <int> tier;
+    in property <string> text;
+    width: 56px;
+    height: 19px;
+    border-radius: 3px;
+    border-width: tier == 3 ? 1px : 0px;
+    border-color: Theme.face;
+    background: tier == 1 ? Theme.text : tier == 2 ? Theme.selection : Theme.background;
+    Text {
+        text: root.text;
+        font-size: 10px;
+        font-weight: 700;
+        color: tier == 1 ? Theme.background : tier == 2 ? Theme.text : Theme.muted;
+        horizontal-alignment: center;
+        vertical-alignment: center;
+    }
+}
+
+export component AppWindow inherits Window {
+    title: "qudit — PC / laptop builder";
+    width: 1580px;
+    height: 840px;
+    background: Theme.background;
+
+    // Theme coherence note: this Slint version gives the app no
+    // way to recolour the std-widgets Palette (its colour
+    // properties are out-only, .slint cannot assign a global's
+    // properties, and the generated Rust API does not export it),
+    // so every surface the app paints comes from Theme — including
+    // the action buttons below, hand-rolled Rectangle + TouchArea
+    // like every other row in this file, because the std Button
+    // paints from the style palette, not from Theme. The only
+    // Palette-painted pixels left are the list scrollbars.
+
+    in property <[string]> categories;
+    in property <[PartRow]> parts;
+    in property <[string]> build-lines;
+    in property <string> total-text: "";
+    in property <string> verdict-text: "";
+    in property <string> status-text: "";
+    in property <int> active-category: 0;
+
+    // Detail pane: the selected part (or, with no selection, the
+    // active category's plate). All content is host-filled from
+    // qudit-core's enrichment module.
+    in property <image> detail-image;
+    in property <string> detail-title: "";
+    in property <string> detail-subtitle: "";
+    in property <string> detail-explanation: "";
+    in property <string> detail-source: "";
+    in property <[MetricRow]> detail-metrics;
+    in property <bool> detail-has-selection: false;
+
+    callback category-chosen(int);
+    callback part-chosen(int);
+    callback build-line-chosen(int);
+    callback export-quote();
+    callback add-chosen();
+
+    HorizontalBox {
+        padding: 8px;
+        spacing: 10px;
+
+        VerticalBox {
+            width: 200px;
+            Text { text: "Categories"; font-weight: 700; color: Theme.text; }
+            ListView {
+                for label[i] in root.categories: Rectangle {
+                    height: 30px;
+                    background: i == root.active-category ? Theme.selection : transparent;
+                    HorizontalBox {
+                        padding-left: 6px;
+                        Text { text: label; vertical-alignment: center; color: Theme.text; }
+                    }
+                    TouchArea { clicked => { root.category-chosen(i); } }
+                }
+            }
+        }
+
+        VerticalBox {
+            width: 460px;
+            Text { text: "Parts — click for details"; font-weight: 700; color: Theme.text; }
+            ListView {
+                for row[i] in root.parts: Rectangle {
+                    height: 66px;
+                    HorizontalBox {
+                        padding-left: 6px;
+                        spacing: 8px;
+                        Image {
+                            source: row.thumb;
+                            // The schematics are 4:3; the element
+                            // matches that aspect so the whole
+                            // drawing is visible, uncropped.
+                            width: 75px;
+                            height: 56px;
+                            image-fit: contain;
+                            vertical-alignment: center;
+                        }
+                        VerticalBox {
+                            spacing: 0px;
+                            Text { text: row.name; font-weight: 600; color: Theme.text; overflow: elide; }
+                            Text { text: row.detail + "  ·  " + row.price; color: Theme.muted; font-size: 12px; overflow: elide; }
+                        }
+                    }
+                    TouchArea { clicked => { root.part-chosen(i); } }
+                }
+            }
+        }
+
+        VerticalBox {
+            width: 400px;
+            Text { text: "Details"; font-weight: 700; color: Theme.text; }
+            Text {
+                text: root.detail-title;
+                font-weight: 700;
+                font-size: 15px;
+                color: Theme.text;
+                overflow: elide;
+            }
+            Text {
+                text: root.detail-subtitle;
+                color: Theme.muted;
+                font-size: 12px;
+                overflow: elide;
+            }
+            Rectangle {
+                height: 300px;
+                background: Theme.background;
+                Image {
+                    source: root.detail-image;
+                    width: parent.width;
+                    height: parent.height;
+                    image-fit: contain;
+                }
+            }
+            if root.detail-has-selection: ExportButton {
+                text: "Add to build";
+                clicked => { root.add-chosen(); }
+            }
+            if !root.detail-has-selection: Text {
+                text: "Click a part to see what it is, its metrics, and where it sits in its class.";
+                color: Theme.muted;
+                wrap: word-wrap;
+            }
+            ScrollView {
+                VerticalBox {
+                    alignment: start;
+                    spacing: 6px;
+                    padding-right: 8px;
+                    Text {
+                        text: root.detail-explanation;
+                        color: Theme.text;
+                        wrap: word-wrap;
+                    }
+                    for m in root.detail-metrics: HorizontalBox {
+                        spacing: 8px;
+                        Text {
+                            text: m.label;
+                            width: 128px;
+                            color: Theme.muted;
+                            overflow: elide;
+                        }
+                        Text {
+                            text: m.value;
+                            color: Theme.text;
+                            font-weight: 600;
+                            overflow: elide;
+                        }
+                        if m.tier != 0: TierChip {
+                            tier: m.tier;
+                            text: m.tier-text;
+                        }
+                    }
+                    Text {
+                        text: root.detail-source;
+                        color: Theme.muted;
+                        font-size: 11px;
+                        wrap: word-wrap;
+                    }
+                }
+            }
+        }
+
+        VerticalBox {
+            Text { text: "Build — click a line to remove it"; font-weight: 700; color: Theme.text; }
+            ListView {
+                height: 300px;
+                for line[i] in root.build-lines: Rectangle {
+                    height: 26px;
+                    HorizontalBox {
+                        padding-left: 6px;
+                        Text { text: line; vertical-alignment: center; color: Theme.text; overflow: elide; }
+                    }
+                    TouchArea { clicked => { root.build-line-chosen(i); } }
+                }
+            }
+            Text { text: root.total-text; font-weight: 700; color: Theme.text; }
+            Text { text: "Verdict"; font-weight: 700; color: Theme.text; }
+            ScrollView {
+                height: 190px;
+                Text {
+                    text: root.verdict-text;
+                    color: Theme.text;
+                    wrap: word-wrap;
+                    width: parent.width - 16px;
+                }
+            }
+            ExportButton {
+                text: "Export quote (quote.txt + quote.json)";
+                clicked => { root.export-quote(); }
+            }
+            Text { text: root.status-text; color: Theme.muted; font-size: 12px; wrap: word-wrap; }
+        }
+    }
+}

@@ -1,0 +1,14 @@
+# PLANTED CONTROL: 550W PSU under a 7950X + RTX 4090 build.
+# Estimated draw 703W; with 125% headroom the rule wants 878W.
+# Expected verdict: COMPATIBLE WITH WARNINGS (rule psu-headroom) —
+# a warning, not a refusal: the machine would run, badly advised.
+parts = [
+  "cpu-7950x",
+  "board-proart-x670e",
+  "mem-ddr5-32",
+  "cooler-nhd15",
+  "gpu-4090",
+  "ssd-990pro-2tb",
+  "psu-pure-power-550",
+  "case-define-7xl",
+]

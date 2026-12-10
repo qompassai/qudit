@@ -1,0 +1,47 @@
+# Storage. interface "nvme" consumes 4 PCIe lanes + one M.2 slot;
+# "sata" consumes neither.
+
+[[parts]]
+id = "ssd-990pro-2tb"
+name = "990 Pro 2TB NVMe"
+maker = "Samsung"
+category = "storage"
+price_cents = 16900
+source = "Samsung 990 Pro product page (samsung.com): PCIe 4.0 x4 M.2 2280"
+
+# Vendor identifiers verified firsthand 2026-12-07 (query-price
+# census, RECORD.md): Amazon ASIN from the product page's own item
+# details; Newegg item number from the product URL; Best Buy SKU
+# from the product page.
+[parts.skus]
+amazon = "B0BHJJ9Y77"
+bestbuy = "6523595"
+newegg = "N82E16820147861"
+
+[parts.spec]
+interface = "nvme"
+capacity_gb = 2000
+
+[[parts]]
+id = "ssd-sn850x-4tb"
+name = "WD Black SN850X 4TB NVMe"
+maker = "WD"
+category = "storage"
+price_cents = 32900
+source = "WD Black SN850X product page (westerndigital.com): PCIe 4.0 x4 M.2 2280"
+
+[parts.spec]
+interface = "nvme"
+capacity_gb = 4000
+
+[[parts]]
+id = "hdd-ironwolf-8tb"
+name = "IronWolf 8TB SATA"
+maker = "Seagate"
+category = "storage"
+price_cents = 19900
+source = "Seagate IronWolf datasheet (seagate.com): SATA 6Gb/s 3.5in NAS drive"
+
+[parts.spec]
+interface = "sata"
+capacity_gb = 8000
