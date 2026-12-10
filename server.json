@@ -1,22 +1,31 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "ai.qompass/qudit",
-  "title": "Qudit",
-  "description": "MCP server for qudit, the Qompass AI PC/laptop builder: parts catalog and laptop repairability lookup, build-script validation against the compatibility engine, and build-sheet generation. The same binary serves an A2A face (a2a-serve) over loopback HTTP.",
-  "version": "0.1.0",
-  "websiteUrl": "https://qompass.ai",
-  "repository": {
-    "url": "https://github.com/qompassai/qudit",
-    "source": "github"
-  },
-  "packages": [
-    {
-      "registryType": "cargo",
-      "identifier": "qudit-mcp",
-      "version": "0.1.0",
-      "transport": {
-        "type": "stdio"
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "ai.qompass/qudit/generated-from": {
+        "date": "2026-12-10",
+        "generator": "gunsmith 0.4.0",
+        "sourceCommit": "unknown"
       }
     }
-  ]
+  },
+  "description": "MCP server for qudit, the Qompass AI PC/laptop builder: parts catalog and laptop repairability lookup, build-script validation against the compatibility engine, and build-sheet generation. The same binary serves an A2A face (a2a-serve) over loopback HTTP.",
+  "name": "ai.qompass/qudit",
+  "packages": [
+    {
+      "identifier": "qudit-mcp",
+      "registryType": "cargo",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.0"
+    }
+  ],
+  "repository": {
+    "source": "github",
+    "url": "https://github.com/qompassai/qudit"
+  },
+  "title": "Qudit",
+  "version": "0.1.0",
+  "websiteUrl": "https://qompass.ai"
 }

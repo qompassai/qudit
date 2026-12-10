@@ -1,1 +1,71 @@
-{"capabilities":{"extensions":[{"description":"This agent's primary interface is MCP over stdio. The params carry the invocation facts a client config generator needs to wire this server from the card alone, plus the activation facts for the binary's A2A face (a2a-serve, JSONRPC over loopback HTTP), whose served card lives at its own /.well-known/agent-card.json.","params":{"a2a":{"activation":"QUDIT_A2A_PORT or --a2a-port with the a2a-serve subcommand","cardPath":"/.well-known/agent-card.json","protocolBinding":"JSONRPC","protocolVersion":"1.0","skills":1,"transport":"http-loopback"},"implementation":"rmcp","interface":"mcp","invocation":{"args":["serve"],"command":"~/.local/bin/qudit-mcp","protocolEra":"2026-07-28","transport":"stdio"},"registryName":"ai.qompass/qudit"},"required":false,"uri":"https://qompass.ai/extensions/mcp-interface/v1"}],"pushNotifications":false,"streaming":false},"defaultInputModes":["application/json"],"defaultOutputModes":["application/json"],"description":"Qompass AI's PC/laptop builder for SMB on-prem workstations, microservers, and AI rigs: an MCP server (stdio transport, rmcp, MCP modern era 2026-07-28) over qudit-core \u2014 the parts catalog with per-record source citations, the laptop selector's repairability facts, build-script validation against the compatibility engine (socket, memory generation, PCIe lane budget, PSU headroom, and the rest of the rule family), and build-sheet (quote) generation. The same binary serves an A2A face (a2a-serve, JSONRPC, loopback HTTP) that runs build-sheet generation as A2A tasks. This card is a discovery record and capability manifest for catalogues, registries, and client-config generators.","documentationUrl":"https://github.com/qompassai/qudit","name":"Qudit","provider":{"organization":"Qompass AI","url":"https://qompass.ai"},"skills":[{"description":"Browse and fetch parts from the qudit catalog (CPUs, boards, memory, GPUs, storage, networking, server furniture, Framework modules) with reference prices and source citations, and list laptops with their per-subsystem repairability facts.","id":"catalogue","name":"Parts catalogue and laptops","tags":["mcp","catalog","parts","repairability"]},{"description":"Evaluate a build script (TOML) against qudit's compatibility engine: verdict, per-rule issues with the full arithmetic (including the PCIe lane budget), totals, estimated draw, and lane usage.","id":"build-validation","name":"Build validation","tags":["mcp","validation","compatibility"]},{"description":"Generate the build sheet (quote text and JSON, byte-identical to the qudit surfaces' export) for a build script, over MCP directly or as an A2A task on the binary's A2A face.","id":"build-sheet","name":"Build-sheet generation","tags":["mcp","a2a","quote","build-sheet"]}],"supportedInterfaces":[{"protocolBinding":"https://qompass.ai/extensions/mcp-interface/v1","protocolVersion":"1.0","url":"~/.local/bin/qudit-mcp"}],"version":"0.1.0"}
+{
+  "capabilities": {
+    "extensions": [
+      {
+        "description": "This agent's interface is MCP over stdio, not A2A. The card is a capability manifest and discovery record, not an A2A endpoint declaration; no A2A endpoint exists for this agent. The params carry the invocation facts a client config generator needs to wire this server from the card alone.",
+        "params": {
+          "generatedFrom": {
+            "date": "2026-12-10",
+            "generator": "gunsmith 0.4.0",
+            "sourceCommit": "unknown"
+          },
+          "implementation": "rmcp",
+          "interface": "mcp",
+          "invocation": {
+            "args": [
+              "--catalog",
+              "/opt/qudit/config/catalog"
+            ],
+            "command": "/opt/qudit/bin/qudit-mcp",
+            "protocolEra": "2026-07-28",
+            "transport": "stdio"
+          },
+          "registryName": "ai.qompass/qudit",
+          "tools": [
+            "build_quote",
+            "build_validate",
+            "catalog_get_part",
+            "catalog_list_laptops",
+            "catalog_list_parts",
+            "qudit_status"
+          ]
+        },
+        "required": false,
+        "uri": "https://qompass.ai/extensions/mcp-interface/v1"
+      }
+    ],
+    "pushNotifications": false,
+    "streaming": false
+  },
+  "defaultInputModes": [
+    "application/json"
+  ],
+  "defaultOutputModes": [
+    "application/json"
+  ],
+  "description": "Qompass AI's PC/laptop builder for SMB on-prem workstations, microservers, and AI rigs: an MCP server (stdio transport, rmcp, MCP modern era 2026-07-28) over qudit-core — the parts catalog with per-record source citations, the laptop selector's repairability facts, build-script validation against the compatibility engine (socket, memory generation, PCIe lane budget, PSU headroom, and the rest of the rule family), and build-sheet (quote) generation. The same binary serves an A2A face (a2a-serve, JSONRPC, loopback HTTP) that runs build-sheet generation as A2A tasks. This card is a discovery record and capability manifest for catalogues, registries, and client-config generators.",
+  "documentationUrl": "https://github.com/qompassai/qudit",
+  "name": "Qudit",
+  "provider": {
+    "organization": "Qompass AI",
+    "url": "https://qompass.ai"
+  },
+  "skills": [
+    {
+      "description": "build_quote: Generate the build sheet for a build script (TOML): the quote text and JSON exactly as the qudit surfaces export them, plus the verdict fields; build_validate: Validate a build script (TOML) against qudit's compatibility engine: verdict, issues with the full rule arithmetic, totals, draw, and PCIe lane budget — without rendering a build sheet; catalog_get_part: Fetch one catalog part by id with its full spec payload and vendor SKU map; catalog_list_laptops: List the laptop selector's systems with their per-subsystem repairability facts (each fact carries its own source or is marked unverified); catalog_list_parts: List catalog parts (id, name, maker, category, reference price, source citation), optionally filtered by category slug; qudit_status: Report the qudit server state: versions, the protocol versions offered (2026-07-28 only), the tool inventory, and the loaded catalog's summary counts (build_quote, build_validate, catalog_get_part, catalog_list_laptops, catalog_list_parts, qudit_status).",
+      "id": "qudit-surface",
+      "name": "qudit surface",
+      "tags": [
+        "mcp"
+      ]
+    }
+  ],
+  "supportedInterfaces": [
+    {
+      "protocolBinding": "https://qompass.ai/extensions/mcp-interface/v1",
+      "protocolVersion": "1.0",
+      "url": "/opt/qudit/bin/qudit-mcp"
+    }
+  ],
+  "version": "0.1.0"
+}
