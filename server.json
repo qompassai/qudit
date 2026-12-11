@@ -3,9 +3,9 @@
   "_meta": {
     "io.modelcontextprotocol.registry/publisher-provided": {
       "ai.qompass/qudit/generated-from": {
-        "date": "2026-12-10",
+        "date": "2026-12-11",
         "generator": "gunsmith 0.4.0",
-        "sourceCommit": "unknown"
+        "sourceCommit": "7a5b58dc94410cc9374709eec35acd11b5eaf5b3"
       }
     }
   },

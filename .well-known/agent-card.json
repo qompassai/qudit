@@ -2,12 +2,20 @@
   "capabilities": {
     "extensions": [
       {
-        "description": "This agent's interface is MCP over stdio, not A2A. The card is a capability manifest and discovery record, not an A2A endpoint declaration; no A2A endpoint exists for this agent. The params carry the invocation facts a client config generator needs to wire this server from the card alone.",
+        "description": "This agent's primary interface is MCP over stdio. The params carry the invocation facts a client config generator needs to wire this server from the card alone, plus the activation facts for the binary's A2A face (a2a-serve, JSONRPC over loopback HTTP), whose served card lives at its own /.well-known/agent-card.json.",
         "params": {
+          "a2a": {
+            "activation": "QUDIT_A2A_PORT or --a2a-port with the a2a-serve subcommand",
+            "cardPath": "/.well-known/agent-card.json",
+            "protocolBinding": "JSONRPC",
+            "protocolVersion": "1.0",
+            "skills": 1,
+            "transport": "http-loopback"
+          },
           "generatedFrom": {
-            "date": "2026-12-10",
+            "date": "2026-12-11",
             "generator": "gunsmith 0.4.0",
-            "sourceCommit": "unknown"
+            "sourceCommit": "7a5b58dc94410cc9374709eec35acd11b5eaf5b3"
           },
           "implementation": "rmcp",
           "interface": "mcp",
@@ -52,11 +60,35 @@
   },
   "skills": [
     {
-      "description": "build_quote: Generate the build sheet for a build script (TOML): the quote text and JSON exactly as the qudit surfaces export them, plus the verdict fields; build_validate: Validate a build script (TOML) against qudit's compatibility engine: verdict, issues with the full rule arithmetic, totals, draw, and PCIe lane budget — without rendering a build sheet; catalog_get_part: Fetch one catalog part by id with its full spec payload and vendor SKU map; catalog_list_laptops: List the laptop selector's systems with their per-subsystem repairability facts (each fact carries its own source or is marked unverified); catalog_list_parts: List catalog parts (id, name, maker, category, reference price, source citation), optionally filtered by category slug; qudit_status: Report the qudit server state: versions, the protocol versions offered (2026-07-28 only), the tool inventory, and the loaded catalog's summary counts (build_quote, build_validate, catalog_get_part, catalog_list_laptops, catalog_list_parts, qudit_status).",
-      "id": "qudit-surface",
-      "name": "qudit surface",
+      "description": "Browse and fetch parts from the qudit catalog (CPUs, boards, memory, GPUs, storage, networking, server furniture, Framework modules) with reference prices and source citations, and list laptops with their per-subsystem repairability facts.",
+      "id": "catalogue",
+      "name": "Parts catalogue and laptops",
       "tags": [
-        "mcp"
+        "mcp",
+        "catalog",
+        "parts",
+        "repairability"
+      ]
+    },
+    {
+      "description": "Evaluate a build script (TOML) against qudit's compatibility engine: verdict, per-rule issues with the full arithmetic (including the PCIe lane budget), totals, estimated draw, and lane usage.",
+      "id": "build-validation",
+      "name": "Build validation",
+      "tags": [
+        "mcp",
+        "validation",
+        "compatibility"
+      ]
+    },
+    {
+      "description": "Generate the build sheet (quote text and JSON, byte-identical to the qudit surfaces' export) for a build script, over MCP directly or as an A2A task on the binary's A2A face.",
+      "id": "build-sheet",
+      "name": "Build-sheet generation",
+      "tags": [
+        "mcp",
+        "a2a",
+        "quote",
+        "build-sheet"
       ]
     }
   ],
