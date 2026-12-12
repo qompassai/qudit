@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "qudit": {
+      "command": "/opt/qudit/bin/qudit-mcp",
+      "args": [
+        "--catalog",
+        "/opt/qudit/config/catalog"
+      ]
+    }
+  }
+}
