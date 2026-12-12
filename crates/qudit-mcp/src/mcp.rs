@@ -265,7 +265,7 @@ impl ServerHandler for QuditMcp {
                 .enable_extensions_with(extensions)
                 .build(),
         )
-        .with_server_info(Implementation::new("qudit-mcp", env!("CARGO_PKG_VERSION")))
+        .with_server_info(Implementation::new("Qudit", env!("CARGO_PKG_VERSION")))
         .with_protocol_version(crate::PROTOCOL_VERSION)
         .with_instructions(
             "Qudit PC/laptop builder over qudit-core: browse the parts catalog \
