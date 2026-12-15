@@ -1,3 +1,7 @@
 /target/
 quote.txt
 quote.json
+
+# SCIP index (generated on demand by `just scip`; never committed)
+index.scip
+.scip/
