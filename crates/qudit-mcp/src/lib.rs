@@ -31,6 +31,7 @@
 
 pub mod a2a;
 pub mod app;
+pub mod config;
 pub mod mcp;
 
 use std::path::Path;
