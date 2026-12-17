@@ -71,12 +71,105 @@ pub fn load() -> Result<FileConfig, String> {
     }
 }
 
+/// Install mode (xdg-standard/1 section 2.2): the mode is a
+/// property of the installation, decided once by this ordered
+/// rule — (1) the `QUDIT_INSTALL_MODE` operator override,
+/// (2) a systemd directory declaration (`CONFIGURATION_DIRECTORY`
+/// and friends present in the environment), (3) euid
+/// (0 = system, anything else = user). Returns the mode and the
+/// rule step that decided it.
+pub fn install_mode() -> (&'static str, &'static str) {
+    mode_from(
+        std::env::var("QUDIT_INSTALL_MODE").ok(),
+        std::env::var_os("CONFIGURATION_DIRECTORY").is_some()
+            || std::env::var_os("STATE_DIRECTORY").is_some()
+            || std::env::var_os("CACHE_DIRECTORY").is_some()
+            || std::env::var_os("RUNTIME_DIRECTORY").is_some(),
+        real_uid(),
+    )
+}
+
+/// Pure mode decision, for tests.
+fn mode_from(
+    override_mode: Option<String>,
+    systemd_declared: bool,
+    euid: u32,
+) -> (&'static str, &'static str) {
+    match override_mode.as_deref() {
+        Some("system") => return ("system", "override QUDIT_INSTALL_MODE"),
+        Some("user") => return ("user", "override QUDIT_INSTALL_MODE"),
+        _ => {}
+    }
+    if systemd_declared {
+        return ("system", "systemd directory declaration");
+    }
+    if euid == 0 {
+        ("system", "euid 0")
+    } else {
+        ("user", "euid non-zero")
+    }
+}
+
+/// The process's real uid, read from /proc (Linux); a read
+/// failure reads as non-root, matching the rootless default.
+fn real_uid() -> u32 {
+    std::fs::read_to_string("/proc/self/status")
+        .ok()
+        .and_then(|text| {
+            text.lines()
+                .find(|line| line.starts_with("Uid:"))
+                .and_then(|line| line.split_whitespace().nth(1))
+                .and_then(|field| field.parse::<u32>().ok())
+        })
+        .unwrap_or(1)
+}
+
+/// The XDG data home for this member under `mode`: user mode is
+/// `$XDG_DATA_HOME/qudit` (fallback `~/.local/share/qudit`);
+/// system mode is `/var/lib/qudit`.
+pub fn data_home(mode: &str) -> Option<PathBuf> {
+    if mode == "system" {
+        return Some(PathBuf::from("/var/lib/qudit"));
+    }
+    if let Some(xdg) = std::env::var_os("XDG_DATA_HOME") {
+        if !xdg.is_empty() {
+            return Some(PathBuf::from(xdg).join("qudit"));
+        }
+    }
+    std::env::var_os("HOME").map(|home| {
+        PathBuf::from(home)
+            .join(".local")
+            .join("share")
+            .join("qudit")
+    })
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
     use std::ffi::OsString;
 
     #[test]
+    #[test]
+    fn install_mode_rule_order() {
+        assert_eq!(
+            mode_from(Some("user".to_string()), true, 0),
+            ("user", "override QUDIT_INSTALL_MODE")
+        );
+        assert_eq!(
+            mode_from(Some("system".to_string()), false, 1000),
+            ("system", "override QUDIT_INSTALL_MODE")
+        );
+        assert_eq!(
+            mode_from(None, true, 1000),
+            ("system", "systemd directory declaration")
+        );
+        assert_eq!(mode_from(None, false, 0), ("system", "euid 0"));
+        assert_eq!(mode_from(None, false, 1000), ("user", "euid non-zero"));
+        // A malformed override is ignored, never a mode of its own.
+        assert_eq!(mode_from(Some("bogus".to_string()), false, 1000).0, "user");
+    }
+
     fn config_home_prefers_xdg_then_dot_config() {
         assert_eq!(
             config_home(

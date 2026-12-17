@@ -8,6 +8,8 @@
 //!   flag, else `QUDIT_A2A_PORT`, else the config file, else
 //!   [`qudit_mcp::a2a::DEFAULT_A2A_PORT`]; a malformed env value
 //!   is fail-closed. The bind is loopback-only by construction.
+//! - `qudit-mcp paths` — the XDG doctor verb: print the
+//!   install mode and the resolved path per category.
 //! - `qudit-mcp --version`
 //!
 //! The catalog defaults to the config file's `catalog_dir`, else
@@ -23,7 +25,7 @@ use std::path::PathBuf;
 use qudit_mcp::QuditService;
 
 fn usage() -> &'static str {
-    "usage: qudit-mcp [serve | a2a-serve] [--catalog <dir>] [--a2a-port <n>]"
+    "usage: qudit-mcp [serve | a2a-serve | paths] [--catalog <dir>] [--a2a-port <n>]"
 }
 
 struct Args {
@@ -38,7 +40,7 @@ fn parse_args(args: &[String]) -> Result<(String, Args), String> {
     let mut i = 0;
     while i < args.len() {
         match args[i].as_str() {
-            "serve" | "a2a-serve" => {
+            "serve" | "a2a-serve" | "paths" => {
                 args[i].clone_into(&mut mode);
                 i += 1;
             }
@@ -84,6 +86,46 @@ fn resolve_a2a_port(flag: Option<u16>, file: Option<u16>) -> Result<u16, String>
     }
 }
 
+/// The `paths` doctor verb (xdg-standard/1 section 2.2): print,
+/// per category, the install mode, the resolved absolute path,
+/// and the rule step that decided it. Read-only: loads nothing,
+/// creates nothing.
+fn print_paths(parsed: &Args, file_config: &qudit_mcp::config::FileConfig) {
+    let (mode, rule) = qudit_mcp::config::install_mode();
+    println!("install_mode: {mode} (decided by: {rule})");
+    match qudit_mcp::config::config_path() {
+        Some(path) => println!(
+            "config: {} (mode: {mode}, source: xdg config home)",
+            path.display()
+        ),
+        None => println!("config: none (no XDG_CONFIG_HOME and no HOME)"),
+    }
+    let (catalog, source) = if let Some(dir) = &parsed.catalog_dir {
+        (dir.clone(), "--catalog flag")
+    } else if let Some(dir) = &file_config.catalog_dir {
+        (dir.clone(), "config file catalog_dir")
+    } else {
+        (
+            PathBuf::from("catalog"),
+            "compiled default (CWD-relative; a defect the config file exists to override)",
+        )
+    };
+    println!(
+        "data: {} (mode: {mode}, source: {source})",
+        catalog.display()
+    );
+    match qudit_mcp::config::data_home(mode) {
+        Some(home) => println!(
+            "data_home: {} (mode: {mode}, source: xdg data home)",
+            home.display()
+        ),
+        None => println!("data_home: none (no XDG_DATA_HOME and no HOME)"),
+    }
+    println!("state: not-applicable");
+    println!("cache: not-applicable");
+    println!("runtime: not-applicable");
+}
+
 #[tokio::main]
 async fn main() -> Result<(), String> {
     let args: Vec<String> = std::env::args().skip(1).collect();
@@ -93,6 +135,10 @@ async fn main() -> Result<(), String> {
     }
     let (mode, parsed) = parse_args(&args)?;
     let file_config = qudit_mcp::config::load()?;
+    if mode == "paths" {
+        print_paths(&parsed, &file_config);
+        return Ok(());
+    }
     let catalog_dir = parsed
         .catalog_dir
         .or(file_config.catalog_dir)
